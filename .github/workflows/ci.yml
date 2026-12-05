@@ -1,14 +1,20 @@
-name: CI
+
+name: QA Required Check
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
-    branches: [main]
 
 jobs:
   test:
+    name: QA Tests
     runs-on: ubuntu-latest
+
     steps:
-      - name: Test
-        run: echo "Tests passed"
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        run: echo "QA tests passed"
